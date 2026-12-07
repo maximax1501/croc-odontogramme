@@ -523,6 +523,59 @@ input[type=search]:focus{outline:none;border-color:var(--accent);box-shadow:0 0 
   .p-rx{width:auto}
   .p-xthumb{width:100%;max-width:320px}
 }
+
+/* Accueil : toute la ligne du patient ouvre son dernier compte rendu */
+.pt-row[data-act]{cursor:pointer;border-radius:15px 15px 0 0;transition:background .15s}
+.pt-row[data-act]:hover{background:var(--surface-2)}
+.pt:hover{border-color:var(--line-2)}
+
+/* Sélection de plusieurs dents */
+.chip.part{border-style:dashed;border-color:var(--c,var(--accent))}
+.multi-ids{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px}
+.multi-ids .tchip{margin:0}
+
+/* Accroche du compte rendu */
+.tagline-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.tagline-row .check{padding:0}
+.tagline-row input[type=text]{flex:1 1 220px;max-width:360px}
+.tagline-row input[disabled]{opacity:.5}
+
+/* Anesthésie : molécules */
+.drug-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.drug-chips .chip{--c:var(--accent)}
+.chip-wrap{display:inline-flex;align-items:stretch}
+.chip-wrap .chip{border-top-right-radius:0;border-bottom-right-radius:0;padding-right:9px}
+.chip-x{border:1px solid var(--line-2);border-left:0;border-radius:0 999px 999px 0;background:var(--surface);color:var(--ink-3);cursor:pointer;padding:0 9px 0 7px;font-size:15px;line-height:1}
+.chip-x:hover{color:var(--danger)}
+.anes-text{margin-top:16px}
+.p-drugs{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 2px}
+.p-drugs span{font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:#FFFFFF;border:1px solid var(--p-line);color:var(--p-ink)}
+.p-anes-txt{margin:6px 0 0}
+
+/* Panoramique : un cadre de négatoscope, identique dans la saisie et le compte rendu */
+.pano-frame{position:relative;padding:16px 16px 12px;border-radius:22px;background:linear-gradient(160deg,#1B2D2A 0%,#0B1312 55%,#050909 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),0 22px 44px -28px rgba(4,24,21,.85)}
+.pano-c{position:absolute;width:20px;height:20px;border:2px solid #45B9AA;pointer-events:none}
+.pano-c.tl{left:7px;top:7px;border-right:0;border-bottom:0;border-top-left-radius:9px}
+.pano-c.tr{right:7px;top:7px;border-left:0;border-bottom:0;border-top-right-radius:9px}
+.pano-c.bl{left:7px;bottom:7px;border-right:0;border-top:0;border-bottom-left-radius:9px}
+.pano-c.br{right:7px;bottom:7px;border-left:0;border-top:0;border-bottom-right-radius:9px}
+.pano-img{position:relative;display:block;width:100%;padding:0;border:0;margin:0;line-height:0;border-radius:10px;overflow:hidden;background:#000000;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+button.pano-img{cursor:zoom-in}
+.pano-img img{display:block;width:100%;height:auto}
+.pano-lbl{display:flex;justify-content:space-between;gap:12px;margin-top:10px;padding-inline:18px;font:500 10.5px/1.2 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:#7FA39D}
+.pano-lbl span:first-child{color:#45B9AA;white-space:nowrap}
+.pano-lbl span:first-child::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#45B9AA;margin-right:8px;vertical-align:1px}
+.pano-lbl span:last-child{text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pano-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;aspect-ratio:5/2;min-height:190px;cursor:pointer;text-align:center;color:#9DB5B0;padding:24px;transition:box-shadow .15s;width:100%;height:clamp(190px,26vw,290px)}
+.pano-empty b{color:#E8F2F0;font-weight:600;font-size:15.5px}
+.pano-empty span{font-size:13px}
+.pano-empty svg{width:112px;height:52px;color:#45B9AA;margin-bottom:6px}
+.pano-empty:hover,.pano-frame.over{box-shadow:inset 0 0 0 1.5px #45B9AA,0 22px 44px -28px rgba(4,24,21,.85)}
+.pano-foot{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.pano-foot input{flex:1 1 260px;min-width:0}
+@media (max-width:520px){.pano-frame{padding:12px 12px 10px;border-radius:16px}.pano-lbl{padding-inline:14px;font-size:9.5px}}
+.p-pano{margin:0}
+.p-pano figcaption{font-size:13px;color:var(--p-ink-2);margin-top:8px;line-height:1.45}
 </style>
 </head>
 <body>
@@ -588,13 +641,18 @@ input[type=search]:focus{outline:none;border-color:var(--accent);box-shadow:0 0 
         <select id="f-sex" data-bind="patient.sex"><option value="">—</option><option>Mâle</option><option>Mâle castré</option><option>Femelle</option><option>Femelle stérilisée</option></select></div>
       <div class="field"><label for="f-owner">Propriétaire</label><input type="text" id="f-owner" data-bind="patient.owner" placeholder="Ex. Mme Laurent" autocomplete="off"></div>
       <div class="field"><label for="f-date">Date de l'intervention</label><input type="date" id="f-date" data-bind="patient.date"></div>
+      <div class="field"><label for="f-vet">Vétérinaire</label>
+        <select id="f-vet" data-bind="vet"><option value="">—</option><option>Dr Jean-Hugues Bozon</option><option>Dr Romain Lefillatre</option><option>Dr Yassine Ben Abdennebi</option></select></div>
       <div class="field"><label for="f-file">N° de dossier</label><input type="text" id="f-file" data-bind="patient.file" placeholder="Facultatif" autocomplete="off"></div>
     </div>
+    <div class="tagline-row">
+      <label class="check"><input type="checkbox" id="f-tagOn"><span>Phrase au-dessus du nom dans le compte rendu</span></label>
+      <input type="text" id="f-tag" data-bind="tagline.text" placeholder="Le sourire de" aria-label="Phrase au-dessus du nom" autocomplete="off">
+    </div>
     <details class="clinic" id="clinicBox">
-      <summary>Clinique &amp; vétérinaire <span>· commun à tous les comptes rendus</span></summary>
+      <summary>Clinique <span>· commun à tous les comptes rendus</span></summary>
       <div class="fields">
         <div class="field"><label for="c-name">Nom de la clinique</label><input type="text" id="c-name" data-bind="clinic.name" autocomplete="organization"></div>
-        <div class="field"><label for="c-vet">Vétérinaire</label><input type="text" id="c-vet" data-bind="clinic.vet" placeholder="Ex. Dr Claire Martin"></div>
         <div class="field"><label for="c-phone">Téléphone</label><input type="tel" id="c-phone" data-bind="clinic.phone"></div>
         <div class="field"><label for="c-email">E-mail</label><input type="email" id="c-email" data-bind="clinic.email"></div>
         <div class="field span2"><label for="c-address">Adresse</label><input type="text" id="c-address" data-bind="clinic.address"></div>
@@ -609,7 +667,7 @@ input[type=search]:focus{outline:none;border-color:var(--accent);box-shadow:0 0 
   <section class="card" aria-labelledby="h-chart">
     <div class="sec-head">
       <div><span class="eyebrow">Odontogramme</span><h2 id="h-chart">Dent par dent</h2>
-        <p>Touchez une dent pour noter ses constats (plusieurs possibles, par exemple tartre et gingivite) et ses soins. Pour aller vite, choisissez un marquage rapide puis touchez toutes les dents concernées. Vue de face : la droite de l'animal est à gauche du schéma.</p></div>
+        <p>Touchez une dent pour noter ses constats (plusieurs possibles, par exemple tartre et gingivite) et ses soins. Maintenez Maj (⇧) en cliquant pour sélectionner plusieurs dents et les renseigner d'un coup. Pour aller vite, vous pouvez aussi choisir un marquage rapide puis toucher toutes les dents concernées. Vue de face : la droite de l'animal est à gauche du schéma.</p></div>
       <div class="chart-tools">
         <div class="seg sm" role="group" aria-label="Disposition du schéma" id="layoutSeg">
           <button type="button" data-layout="stacked" aria-pressed="false">Bouche ouverte</button>
@@ -637,12 +695,27 @@ input[type=search]:focus{outline:none;border-color:var(--accent);box-shadow:0 0 
         <div class="checklist" id="procList"></div>
         <div class="add-row"><input type="text" id="procNew" placeholder="Ajouter un acte…" aria-label="Ajouter un acte"><button type="button" class="btn btn-sm" data-act="addProc">Ajouter</button></div>
       </div>
-      <div class="field">
-        <label for="f-anesth">Anesthésie et réveil</label>
-        <textarea id="f-anesth" rows="5" data-bind="anesthesia" placeholder="Ex. Anesthésie générale sous surveillance continue. Réveil calme."></textarea>
-        <p class="hint">Quelques mots rassurants pour le propriétaire suffisent.</p>
+      <div>
+        <h3 class="sub-h">Anesthésie et analgésie</h3>
+        <span class="lbl">Molécules et techniques utilisées</span>
+        <div class="drug-chips" id="drugList" role="group" aria-label="Molécules et techniques utilisées"></div>
+        <div class="add-row"><input type="text" id="drugNew" placeholder="Ajouter une molécule…" aria-label="Ajouter une molécule"><button type="button" class="btn btn-sm" data-act="addDrug">Ajouter</button></div>
+        <div class="field anes-text">
+          <label for="f-anesth">Déroulement et réveil</label>
+          <textarea id="f-anesth" rows="4" data-bind="anesthesia" placeholder="Ex. Anesthésie générale sous surveillance continue. Réveil calme."></textarea>
+          <p class="hint">Quelques mots rassurants pour le propriétaire suffisent.</p>
+        </div>
       </div>
     </div>
+  </section>
+
+  <section class="card" aria-labelledby="h-pano">
+    <div class="sec-head">
+      <div><span class="eyebrow">Vue d'ensemble</span><h2 id="h-pano">Panoramique dentaire</h2>
+        <p>Toute la bouche sur un seul cliché. Elle s'affiche en grand dans le compte rendu, juste après le schéma. Touchez-la pour régler le contraste et entourer les zones importantes.</p></div>
+    </div>
+    <div id="panoBox"></div>
+    <input type="file" id="panoFile" accept="image/*" class="vh" tabindex="-1">
   </section>
 
   <section class="card" aria-labelledby="h-xray">
@@ -687,6 +760,10 @@ input[type=search]:focus{outline:none;border-color:var(--accent);box-shadow:0 0 
           <div class="field"><label for="n-reason">Motif</label><input type="text" id="n-reason" data-bind="next.reason" placeholder="Ex. Contrôle de cicatrisation"></div>
         </div>
       </div>
+    </div>
+    <div class="tagline-row">
+      <label class="check"><input type="checkbox" id="f-careOn"><span>Titre de cette partie dans le compte rendu, suivi du nom</span></label>
+      <input type="text" id="f-care" data-bind="careTitle.text" placeholder="Prendre soin du sourire de" aria-label="Titre de la partie À la maison" autocomplete="off">
     </div>
   </section>
 
@@ -1184,6 +1261,7 @@ function chartSVG(o){
       return pos;
     });
   }
+  const selSet = new Set([].concat(o.sel || []));
   for (const e of TL(sp)){
     const jaw = e.q <= 2 ? 'upper' : 'lower', A = G[jaw], g = A.teeth[e.i], d = e.d, X = place(e.q);
     const wx = X.ox + X.sx*g.x, wy = X.oy + X.sy*g.y;
@@ -1191,7 +1269,7 @@ function chartSVG(o){
     const [lx, ly] = W(labels[jaw][e.i], X);
     grow(wx, wy, Math.max(d.len, d.wid)/2 + 3.5, Math.max(d.len, d.wid)/2 + 3.5);
     if (o.nums) grow(lx, ly, fs*1.05, fs*.7);
-    const sel = o.sel === e.id;
+    const sel = selSet.has(e.id);
     const aria = `${e.id}, ${toothName(sp, e.q, d)} : ${condText(t).toLowerCase()}${txsOf(t).length ? ', ' + txsOf(t).map(k => TX[k].label.toLowerCase()).join(', ') : ''}`;
     body += `<g class="tooth${sel ? ' sel' : ''}" data-id="${e.id}"${o.interactive ? ` tabindex="0" role="button" aria-label="${esc(aria)}"` : ''}>`;
     if (o.interactive) body += `<title>${esc(aria)}</title>`;
@@ -1279,7 +1357,7 @@ function renderChart(){
   const fid = focused ? focused.dataset.id : null;
   const w = Math.max(260, (host.clientWidth || 600));
   const h = Math.min(window.innerHeight*.76, 780);
-  host.innerHTML = chartSVG({sp:state.species, teeth:teeth(), layout:layoutOf(state.species), availW:w, availH:h, prefix:'e', interactive:true, sel:ui.sel, labelColor:'currentColor', nums:ui.nums, fontPx: w < 420 ? 9.5 : 11});
+  host.innerHTML = chartSVG({sp:state.species, teeth:teeth(), layout:layoutOf(state.species), availW:w, availH:h, prefix:'e', interactive:true, sel:ui.multi.length ? ui.multi : ui.sel, labelColor:'currentColor', nums:ui.nums, fontPx: w < 420 ? 9.5 : 11});
   if (fid){ const el = host.querySelector(`.tooth[data-id="${fid}"]`); if (el) el.focus({preventScroll:true}); }
   $$('#layoutSeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.layout === layoutOf(state.species))));
   $('#numsBtn').setAttribute('aria-pressed', String(ui.nums));
@@ -1361,6 +1439,43 @@ function renderPairs(){
       </div>
     </div>`).join('') : `<p class="hint">Aucune paire. Ajoutez-en une pour montrer le résultat du détartrage.</p>`;
 }
+/* Anesthésie : liste de base + molécules ajoutées par la clinique (communes à tous les comptes rendus) */
+const DRUGS = ['Dexmédétomidine', 'Midazolam', 'Méthadone', 'Morphine', 'Butorphanol', 'Kétamine', 'Propofol', 'Alfaxalone', 'Isoflurane', 'Bloc loco-régional'];
+const drugKey = s => norm(s).trim();
+function drugList(){
+  const out = [...DRUGS];
+  const add = d => { if (d && !out.some(x => drugKey(x) === drugKey(d))) out.push(d); };
+  (clinic.drugs || []).forEach(add);
+  if (state) state.drugs.forEach(add);
+  return out;
+}
+const sortDrugs = arr => { const all = drugList().map(drugKey); return arr.slice().sort((a, b) => all.indexOf(drugKey(a)) - all.indexOf(drugKey(b))); };
+function renderDrugs(){
+  const on = new Set(state.drugs.map(drugKey)), custom = new Set((clinic.drugs || []).map(drugKey));
+  $('#drugList').innerHTML = drugList().map(d => {
+    const chip = `<button type="button" class="chip sm" data-drug="${esc(d)}" aria-pressed="${on.has(drugKey(d))}"><span class="sw"></span>${esc(d)}</button>`;
+    return custom.has(drugKey(d)) ? `<span class="chip-wrap">${chip}<button type="button" class="chip-x" data-act="rmDrug" data-drug="${esc(d)}" aria-label="Retirer ${esc(d)} de la liste">×</button></span>` : chip;
+  }).join('');
+}
+/* Panoramique */
+const PANO_CORNERS = '<span class="pano-c tl"></span><span class="pano-c tr"></span><span class="pano-c bl"></span><span class="pano-c br"></span>';
+const PANO_ICON = `<svg viewBox="0 0 86 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 9c10 9 24 12 39 12s29-3 39-12"/><path d="M8 31c9-7 21-10 35-10s26 3 35 10"/><path d="M15 15.5v-4M22 18v-4.6M29 19.6v-4.8M36 20.5v-5M43 20.8v-5M50 20.5v-5M57 19.6v-4.8M64 18v-4.6M71 15.5v-4M17 25.4v4M24 23.6v4.4M31 22.3v4.6M38 21.6v4.8M48 21.6v4.8M55 22.3v4.6M62 23.6v4.4M69 25.4v4" stroke-width="2.4" opacity=".75"/></svg>`;
+function renderPano(){
+  const x = state.pano, el = $('#panoBox');
+  if (!x){
+    el.innerHTML = `<label class="pano-frame pano-empty" id="panoDrop" for="panoFile">${PANO_CORNERS}${PANO_ICON}<b>Déposez la radiographie panoramique ici</b><span>ou cliquez pour la choisir · JPG, PNG, WebP</span></label>`;
+    return;
+  }
+  el.innerHTML = `<div class="pano-frame" id="panoDrop">${PANO_CORNERS}
+      <button type="button" class="pano-img" data-act="openPano" aria-label="Régler et annoter la panoramique"><img src="${x.baked || x.src}" alt="Radiographie panoramique"><svg class="marks" viewBox="0 0 ${x.w} ${x.h}" preserveAspectRatio="none" aria-hidden="true">${marksSVG(x)}</svg></button>
+      <div class="pano-lbl"><span>Panoramique</span><span>${(x.marks || []).length ? markCount(x) : 'Touchez pour régler et annoter'}</span></div></div>
+    <div class="pano-foot">
+      <input type="text" id="panoCap" value="${esc(x.caption)}" placeholder="Légende (ex. perte osseuse autour de 309)" aria-label="Légende de la panoramique">
+      <button type="button" class="btn btn-ghost btn-sm" data-act="openPano">Régler et annoter</button>
+      <label class="btn btn-ghost btn-sm" for="panoFile">Remplacer</label>
+      <button type="button" class="btn btn-ghost btn-sm btn-danger" data-act="rmPano">Retirer</button>
+    </div>`;
+}
 /* =========================================================
    Message au propriétaire
    ========================================================= */
@@ -1406,7 +1521,7 @@ function draftMessage(s){
   if (s.next.date) close += ` Nous vous attendons le ${fmtDate(s.next.date, true)}${s.next.reason ? ' (' + s.next.reason.charAt(0).toLowerCase() + s.next.reason.slice(1) + ')' : ''}.`;
   if (close) out.push(close.trim());
   out.push(`N'hésitez pas à nous appeler pour toute question.`);
-  if (clinic.vet) out.push(clinic.vet);
+  if (vetOf(s)) out.push(vetOf(s));
   return out.join('\n\n');
 }
 /* =========================================================
@@ -1488,28 +1603,28 @@ function confirmBox(title, text, okLabel, cb){
   $('#modal [data-act="confirmOk"]').focus();
 }
 function openXray(id){
-  const x = state.xrays.find(r => r.id === id); if (!x) return;
+  const pano = id === 'pano', x = pano ? state.pano : state.xrays.find(r => r.id === id); if (!x) return;
   ui.lb = id;
-  const i = state.xrays.indexOf(x);
+  const i = state.xrays.indexOf(x), title = pano ? 'Panoramique dentaire' : `Radiographie R${i+1}`;
   openModal(`<div class="lb" role="dialog" aria-modal="true" aria-labelledby="lbT">
-    <div class="lb-stage"><div class="lb-img draw" id="lbImg"><img id="lbPic" src="${x.src}" alt="Radiographie ${i+1}" style="filter:${cssFilter(x.adj)}"><svg class="marks" id="lbMarks" viewBox="0 0 ${x.w} ${x.h}" preserveAspectRatio="none">${marksSVG(x, true)}</svg></div></div>
+    <div class="lb-stage"><div class="lb-img draw" id="lbImg"><img id="lbPic" src="${x.src}" alt="${title}" style="filter:${cssFilter(x.adj)}"><svg class="marks" id="lbMarks" viewBox="0 0 ${x.w} ${x.h}" preserveAspectRatio="none">${marksSVG(x, true)}</svg></div></div>
     <div class="lb-side">
-      <div class="lb-top"><h3 id="lbT">Radiographie R${i+1}</h3><button type="button" class="btn btn-ghost btn-icon" data-act="closeModal" aria-label="Fermer">×</button></div>
+      <div class="lb-top"><h3 id="lbT">${title}</h3><button type="button" class="btn btn-ghost btn-icon" data-act="closeModal" aria-label="Fermer">×</button></div>
       <div class="range"><div><label for="lbB">Luminosité</label><output id="lbBo">${x.adj.b}</output></div><input type="range" id="lbB" min="-50" max="50" value="${x.adj.b}"></div>
       <div class="range"><div><label for="lbC">Contraste</label><output id="lbCo">${x.adj.c}</output></div><input type="range" id="lbC" min="-50" max="80" value="${x.adj.c}"></div>
       <label class="check"><input type="checkbox" id="lbI" ${x.adj.inv ? 'checked' : ''}> Inverser (négatif)</label>
       ${markToolsHTML(x)}
       <div class="field"><label for="lbCap">Légende</label><input type="text" id="lbCap" value="${esc(x.caption)}" placeholder="Ex. lésion de résorption sur 307"></div>
-      <div class="field"><label for="lbTeeth">Dents concernées</label><input type="text" id="lbTeeth" value="${esc(x.teeth)}" placeholder="Ex. 307, 309"></div>
+      ${pano ? '' : `<div class="field"><label for="lbTeeth">Dents concernées</label><input type="text" id="lbTeeth" value="${esc(x.teeth)}" placeholder="Ex. 307, 309"></div>`}
       <div class="lb-actions"><button type="button" class="btn btn-ghost btn-sm" data-act="resetAdj">Réinitialiser</button><button type="button" class="btn btn-primary" data-act="closeModal">Terminé</button></div>
     </div></div>`);
-  const pic = $('#lbPic'), xr = () => state.xrays.find(r => r.id === ui.lb);
+  const pic = $('#lbPic'), xr = lbTarget;
   const upd = () => { const a = xr().adj; a.b = +$('#lbB').value; a.c = +$('#lbC').value; a.inv = $('#lbI').checked; $('#lbBo').textContent = a.b; $('#lbCo').textContent = a.c; pic.style.filter = cssFilter(a); };
   const commit = () => { bake(xr()).then(save); };
   ['#lbB', '#lbC'].forEach(s => { $(s).addEventListener('input', upd); $(s).addEventListener('change', commit); });
   $('#lbI').addEventListener('change', () => { upd(); commit(); });
   $('#lbCap').addEventListener('input', e => { xr().caption = e.target.value; save(); });
-  $('#lbTeeth').addEventListener('input', e => { xr().teeth = e.target.value; save(); });
+  if (!pano) $('#lbTeeth').addEventListener('input', e => { xr().teeth = e.target.value; save(); });
   bindMarks(xr);
 }
 // Entourer une lésion : toucher = cercle standard, glisser depuis le centre = cercle à la taille voulue,
@@ -1519,7 +1634,7 @@ const markToolsHTML = x => `<p class="hint">Touchez l'image pour entourer une l�
 const markCount = x => { const n = (x.marks || []).length; return n ? `${n} cercle${n > 1 ? 's' : ''}` : 'Aucun cercle'; };
 const lbTarget = () => {
   if (!state) return null;
-  if (ui.lb) return state.xrays.find(r => r.id === ui.lb) || null;
+  if (ui.lb) return (ui.lb === 'pano' ? state.pano : state.xrays.find(r => r.id === ui.lb)) || null;
   if (ui.lbP){ const p = state.pairs.find(r => r.id === ui.lbP.id); return (p && p[ui.lbP.which]) || null; }
   return null;
 };
@@ -1666,9 +1781,10 @@ const LS = {
   set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } },
 };
 const UI_KEY = 'croc.ui.v1';
-const ui = Object.assign({layout:{}, nums:true, lastSpecies:'dog'}, LS.get(UI_KEY) || {});
-Object.assign(ui, {view:'home', sel:null, stamp:null, stampGrade:{}, filter:'all', q:'', loaded:false, loadErr:false, lb:null, openPk:{}});
-const saveUI = () => LS.set(UI_KEY, {layout:ui.layout, nums:ui.nums, lastSpecies:ui.lastSpecies});
+const TAGLINE = 'Le sourire de', CARE_TITLE = 'Prendre soin du sourire de';
+const ui = Object.assign({layout:{}, nums:true, lastSpecies:'dog', lastVet:'', tagline:{on:true, text:TAGLINE}, careTitle:{on:true, text:CARE_TITLE}}, LS.get(UI_KEY) || {});
+Object.assign(ui, {view:'home', sel:null, multi:[], stamp:null, stampGrade:{}, filter:'all', q:'', loaded:false, loadErr:false, lb:null, openPk:{}});
+const saveUI = () => LS.set(UI_KEY, {layout:ui.layout, nums:ui.nums, lastSpecies:ui.lastSpecies, lastVet:ui.lastVet, tagline:ui.tagline, careTitle:ui.careTitle});
 const clone = o => JSON.parse(JSON.stringify(o));
 function serialize(o){ return JSON.parse(JSON.stringify(o, function (k, v){ if (k === 'baked') return undefined; if (k === 'src' && this && this.asset) return undefined; return v; })); }
 const hydrateImg = im => { if (im && im.asset && !im.src) im.src = '/_blob/' + im.asset; return im; };
@@ -1683,7 +1799,8 @@ const blobToDataURL = b => new Promise((res, rej) => { const r = new FileReader(
 const DEFAULT_LOGO = {src:'data:image/jpeg;base64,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', w:311, h:240};
 const logoOf = c => c.logo || DEFAULT_LOGO;
 function normClinic(c){
-  const o = Object.assign({name:'', vet:'', phone:'', email:'', address:'', logo:null}, c || {});
+  const o = Object.assign({name:'', vet:'', phone:'', email:'', address:'', logo:null, drugs:[]}, c || {});
+  if (!Array.isArray(o.drugs)) o.drugs = [];
   if (typeof o.logo === 'string') o.logo = o.logo ? {src:o.logo} : null;
   if (o.logo) hydrateImg(o.logo);
   return o;
@@ -1695,6 +1812,10 @@ const teeth = () => state.teethBy[state.species];
 const getT = id => teeth()[id] || EMPTY;
 const mutT = id => { const m = teeth(); if (!m[id]) m[id] = {conds:{}, txs:[], note:''}; return m[id]; };
 const layoutOf = sp => ui.layout[sp] || SPECIES[sp].layout;
+// Vétérinaire choisi dans le compte rendu ; les anciens dossiers gardent celui de la clinique
+const vetOf = s => (s && s.vet) || clinic.vet || '';
+// Dents visées par l'inspecteur : la sélection multiple (Maj + clic) ou la dent seule
+const selIds = () => ui.multi.length ? ui.multi : (ui.sel ? [ui.sel] : []);
 const xTeeth = x => [...new Set(((x && x.teeth) || '').match(/\d{3}/g) || [])];
 const radiosFor = id => state.xrays.filter(x => xTeeth(x).includes(id));
 
@@ -1721,8 +1842,16 @@ function blankReport(sp){
   return {v:2, id:uid(), patientKey:uid(), example:false, species:SPECIES[sp] ? sp : 'dog',
     patient:{name:'', breed:'', age:'', weight:'', sex:'', owner:'', date:todayISO(), file:''},
     teethBy:{dog:{}, cat:{}, rabbit:{}}, perioStage:null,
-    procs:{}, procCustom:[], anesthesia:'', xrays:[], pairs:[],
+    procs:{}, procCustom:[], anesthesia:'', drugs:[], xrays:[], pano:null, pairs:[], vet:'', tagline:{on:true, text:TAGLINE}, careTitle:{on:true, text:CARE_TITLE},
     care:{}, careCustom:[], meds:[], next:{date:'', reason:''}, message:'', createdAt:now, updatedAt:now};
+}
+// Nouveau compte rendu : reprend le dernier vétérinaire et la dernière phrase d'accroche utilisés
+function freshReport(sp){
+  const r = blankReport(sp);
+  r.vet = ui.lastVet || '';
+  r.tagline = Object.assign({on:true, text:TAGLINE}, ui.tagline || {});
+  r.careTitle = Object.assign({on:true, text:CARE_TITLE}, ui.careTitle || {});
+  return r;
 }
 function exampleReport(){
   const s = blankReport('cat');
@@ -1740,6 +1869,7 @@ function exampleReport(){
   };
   s.procs = {exam:true, xray:true, probing:true, scaling:true, polish:true, block:true, extract:true, sutures:true, sealant:false};
   s.anesthesia = "Anesthésie générale gazeuse sous surveillance continue (ECG, oxymétrie, tension artérielle). Réveil calme en une vingtaine de minutes.";
+  s.drugs = ['Dexmédétomidine', 'Méthadone', 'Propofol', 'Isoflurane', 'Bloc loco-régional'];
   s.care = {'cat:brush':true, 'cat:chews':false, 'cat:water':true, 'cat:checkup':true, 'postop:soft':true, 'postop:nochew':false, 'postop:meds':true, 'postop:recheck':true};
   s.meds = [{id:uid(), name:'Anti-inflammatoire (méloxicam)', how:'1 fois par jour, dans la pâtée', dur:'4 jours'}, {id:uid(), name:'Antidouleur', how:"Selon l'ordonnance", dur:'3 jours'}];
   s.next = {date:addDaysISO(12), reason:'Contrôle de la cicatrisation des gencives'};
@@ -1757,7 +1887,10 @@ function migrateReport(d){
   r.next = Object.assign({date:'', reason:''}, d.next || {});
   r.xrays = (d.xrays || []).filter(x => x && (x.src || x.asset)).map(x => hydrateImg(Object.assign({caption:'', teeth:'', adj:{b:0, c:0, inv:false}, marks:[]}, x, {baked:null})));
   r.pairs = (d.pairs || []).map(p => Object.assign({caption:''}, p, {before:okImg(p.before), after:okImg(p.after)}));
-  ['procCustom', 'careCustom', 'meds'].forEach(k => { if (!Array.isArray(r[k])) r[k] = []; });
+  r.pano = d.pano && (d.pano.src || d.pano.asset) ? hydrateImg(Object.assign({caption:'', adj:{b:0, c:0, inv:false}, marks:[]}, d.pano, {baked:null})) : null;
+  r.tagline = Object.assign({on:true, text:TAGLINE}, d.tagline || {});
+  r.careTitle = Object.assign({on:true, text:CARE_TITLE}, d.careTitle || {});
+  ['procCustom', 'careCustom', 'meds', 'drugs'].forEach(k => { if (!Array.isArray(r[k])) r[k] = []; });
   if (!SPECIES[r.species]) r.species = 'dog';
   return r;
 }
@@ -1766,10 +1899,10 @@ function summaryOf(r){
   let findings = 0;
   for (const id in m) if (condsOf(m[id]).some(c => c !== 'missing')) findings++;
   return {id:r.id, patientKey:r.patientKey, name:r.patient.name || '', species:sp, breed:r.patient.breed || '', owner:r.patient.owner || '', age:r.patient.age || '',
-    date:r.patient.date || '', stage:perioStage(r), ext:k.tx.extracted || 0, findings, radios:r.xrays.length, example:!!r.example,
+    date:r.patient.date || '', stage:perioStage(r), ext:k.tx.extracted || 0, findings, radios:r.xrays.length + (r.pano ? 1 : 0), example:!!r.example,
     createdAt:r.createdAt || Date.now(), updatedAt:r.updatedAt || Date.now()};
 }
-const assetIds = r => [...r.xrays.map(x => x.asset), ...r.pairs.flatMap(p => [p.before && p.before.asset, p.after && p.after.asset])].filter(Boolean);
+const assetIds = r => [...r.xrays.map(x => x.asset), r.pano && r.pano.asset, ...r.pairs.flatMap(p => [p.before && p.before.asset, p.after && p.after.asset])].filter(Boolean);
 
 /* Quatre stockages, une seule interface :
    - cloud : base de données de l'artifact + fichiers (images), partagés entre appareils ;
@@ -1898,6 +2031,7 @@ async function migrateLocalToServer(){
       const r = migrateReport(d);
       const up = async im => im ? Object.assign(im, await store.putImage({src:im.src, w:im.w, h:im.h})) : im;
       for (const x of r.xrays) await up(x);
+      r.pano = await up(r.pano);
       for (const p of r.pairs){ p.before = await up(p.before); p.after = await up(p.after); }
       await store.save(r, summaryOf(r)); n++;
     }
@@ -2017,13 +2151,51 @@ function renderFields(){
   });
   $('#logoPrev').innerHTML = `<img src="${logoOf(clinic).src}" alt="${clinic.logo ? 'Logo de la clinique' : 'Logo HOPia (par défaut)'}">`;
   $('#logoClear').hidden = !clinic.logo;
+  if (state){
+    $('#f-tagOn').checked = !!state.tagline.on; $('#f-tag').disabled = !state.tagline.on;
+    $('#f-careOn').checked = !!state.careTitle.on; $('#f-care').disabled = !state.careTitle.on;
+  }
+}
+// Plusieurs dents : chaque choix s'applique à toutes ; un constat présent sur une partie seulement apparaît en pointillés
+function multiCond(ids, k){
+  if (k === 'ok'){ ids.forEach(id => { mutT(id).conds = {}; }); return; }
+  const all = ids.every(id => getT(id).conds[k] != null);
+  ids.forEach(id => { const t = mutT(id); if ((t.conds[k] != null) === all) toggleCond(t, k); });
+}
+function multiTx(ids, k){
+  if (k === 'none'){ ids.forEach(id => { mutT(id).txs = []; }); return; }
+  const all = ids.every(id => getT(id).txs.includes(k));
+  ids.forEach(id => { const t = mutT(id); if (t.txs.includes(k) === all) toggleTx(t, k); });
+}
+function renderMultiInspector(el, ids){
+  const sp = state.species, S = SPECIES[sp], order = TL(sp).map(e => e.id);
+  const sorted = ids.slice().sort((a, b) => order.indexOf(a) - order.indexOf(b)), ts = sorted.map(getT);
+  const nC = k => ts.filter(t => t.conds[k] != null).length, nT = k => ts.filter(t => t.txs.includes(k)).length;
+  const chip = (attr, k, color, label, n, ring) => {
+    const all = n === ts.length, part = n > 0 && !all;
+    return `<button type="button" class="chip sm${part ? ' part' : ''}" ${attr}="${k}" style="--c:${color}" aria-pressed="${all}"${part ? ` title="${n} dent${n > 1 ? 's' : ''} sur ${ts.length}"` : ''}><span class="sw${ring ? ' ring' : ''}"${k === 'none' ? ' style="--c:transparent;box-shadow:inset 0 0 0 1.5px var(--line-2)"' : ''}></span>${esc(label)}</button>`;
+  };
+  const condChips = S.conds.map(k => chip('data-cond', k, COND[k].color, COND[k].label, k === 'ok' ? ts.filter(t => !condsOf(t).length).length : nC(k))).join('');
+  const txChips = S.txs.map(k => chip('data-tx', k, TX[k].color || 'var(--ink-3)', TX[k].label, k === 'none' ? ts.filter(t => !txsOf(t).length).length : nT(k), k === 'watch')).join('');
+  const grades = S.conds.filter(k => COND[k].grades && nC(k)).map(k => {
+    const c = COND[k], what = k === 'perio' || k === 'resorption' ? 'stade' : k === 'fracture' ? 'type' : k === 'mobile' ? 'degré' : 'intensité';
+    const vals = new Set(ts.filter(t => t.conds[k] != null).map(t => t.conds[k]));
+    return `<div class="grade-row"><span class="gl"><i style="--c:${c.color}"></i>${esc(c.label)} · ${what}</span><div class="chips">${c.grades.map((g, i) => `<button type="button" class="chip sm" data-grade="${k}:${i+1}" style="--c:${c.color}" aria-pressed="${vals.size === 1 && vals.has(i+1)}">${esc(g)}</button>`).join('')}</div></div>`;
+  }).join('');
+  el.innerHTML = `
+    <div class="insp-head"><span class="tnum">${sorted.length}</span><div><h3>${sorted.length} dents sélectionnées</h3><p>Chaque choix s'applique à toutes ces dents. Maj + clic pour en ajouter ou en retirer.</p></div></div>
+    <div class="multi-ids">${sorted.map(id => `<span class="tchip">${id}</span>`).join('')}</div>
+    <div class="insp-group"><h4>Constats · plusieurs possibles</h4><div class="chips">${condChips}</div>${grades}</div>
+    <div class="insp-group"><h4>Soins</h4><div class="chips">${txChips}</div></div>
+    <div class="insp-nav"><button type="button" class="btn btn-sm grow" data-act="resetTooth">Remettre saines</button><button type="button" class="btn btn-sm grow" data-act="clearMulti">Désélectionner</button></div>`;
 }
 function renderInspector(){
   const el = $('#inspector');
   if (!state) return;
+  if (ui.multi.length > 1) return renderMultiInspector(el, ui.multi);
   const sp = state.species, id = ui.sel, e = id && toothEntry(sp, id);
   if (!e){
-    el.innerHTML = `<div class="insp-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5c-2.6 0-4 2-4 4.6 0 2.3.8 3.6 1.5 5.4.6 1.6.8 3.2 1.2 5 .3 1.4.8 2.5 1.8 2.5 1.3 0 1.6-1.6 2-3.4.3-1.4.8-2.6 2.5-2.6s2.2 1.2 2.5 2.6c.4 1.8.7 3.4 2 3.4 1 0 1.5-1.1 1.8-2.5.4-1.8.6-3.4 1.2-5 .7-1.8 1.5-3.1 1.5-5.4 0-2.6-1.4-4.6-4-4.6-1.9 0-3 1-5 1s-3.1-1-5-1z"/></svg><b>Choisissez une dent</b>Touchez une dent du schéma pour noter ses constats, les soins réalisés, une remarque et ses radios.</div>`;
+    el.innerHTML = `<div class="insp-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5c-2.6 0-4 2-4 4.6 0 2.3.8 3.6 1.5 5.4.6 1.6.8 3.2 1.2 5 .3 1.4.8 2.5 1.8 2.5 1.3 0 1.6-1.6 2-3.4.3-1.4.8-2.6 2.5-2.6s2.2 1.2 2.5 2.6c.4 1.8.7 3.4 2 3.4 1 0 1.5-1.1 1.8-2.5.4-1.8.6-3.4 1.2-5 .7-1.8 1.5-3.1 1.5-5.4 0-2.6-1.4-4.6-4-4.6-1.9 0-3 1-5 1s-3.1-1-5-1z"/></svg><b>Choisissez une dent</b>Touchez une dent du schéma pour noter ses constats, les soins réalisés, une remarque et ses radios. Maj + clic pour en sélectionner plusieurs.</div>`;
     return;
   }
   const t = getT(id), S = SPECIES[sp], ks = condsOf(t), ts = txsOf(t);
@@ -2055,7 +2227,7 @@ function renderInspector(){
 function renderEditor(){
   if (!state) return;
   renderSpecies(); renderFields(); renderPalette(); renderChart(); renderInspector(); renderStats();
-  renderProcs(); renderCare(); renderMeds(); renderXrays(); renderPairs();
+  renderProcs(); renderDrugs(); renderCare(); renderMeds(); renderPano(); renderXrays(); renderPairs();
   $('#exampleBanner').hidden = !state.example;
 }
 function refreshTeeth(){ renderChart(); renderInspector(); renderStats(); renderCare(); save(); }
@@ -2085,7 +2257,7 @@ function patientHTML(g){
       <button type="button" class="btn btn-ghost btn-sm" data-act="openReportView" data-id="${v.id}">Compte rendu</button>
       <button type="button" class="btn btn-ghost btn-sm btn-danger" data-act="delReport" data-id="${v.id}" aria-label="Supprimer le compte rendu du ${esc(fmtDate(v.date))}">Supprimer</button></span></li>`).join('');
   return `<article class="pt">
-    <div class="pt-row">
+    <div class="pt-row" data-act="openReport" data-id="${s.id}" title="Ouvrir le dernier compte rendu">
       <span class="pt-ico">${speciesIcon(s.species)}</span>
       <div class="pt-id"><b>${esc(s.name || 'Sans nom')}</b><span>${[S.label, s.breed, s.age].filter(Boolean).map(esc).join(' · ')}${s.owner ? ` — ${esc(s.owner)}` : ''}</span></div>
       <div class="pt-meta"><span class="pt-k">Dernière visite</span><b>${esc(fmtDate(s.date) || '—')}</b></div>
@@ -2137,10 +2309,10 @@ function reportHTML(exp){
     <header class="p-head">
       <div class="p-clinic"><div class="p-logo img"><img src="${logoOf(c).src}" alt=""></div>
         <div><b>${esc(c.name || 'Votre clinique vétérinaire')}</b>${c.address ? `<span>${esc(c.address)}</span>` : ''}${c.phone || c.email ? `<span>${[c.phone, c.email].filter(Boolean).map(esc).join(' · ')}</span>` : ''}</div></div>
-      <div class="p-doc"><span class="p-eyebrow">Compte rendu dentaire</span><b>${esc(fmtDate(p.date) || '')}</b>${p.file ? `<small>Dossier n° ${esc(p.file)}</small>` : ''}</div>
+      <div class="p-doc"><span class="p-eyebrow">Compte rendu dentaire</span><b>${esc(fmtDate(p.date) || '')}</b>${vetOf(s) ? `<small>${esc(vetOf(s))}</small>` : ''}${p.file ? `<small>Dossier n° ${esc(p.file)}</small>` : ''}</div>
     </header>
     <div class="p-hero">
-      <div><span class="p-eyebrow">Le sourire de</span><h1>${esc(name)}</h1><p class="p-meta">${meta}</p>${p.owner ? `<p class="p-owner">Propriétaire : <b>${esc(p.owner)}</b></p>` : ''}</div>
+      <div>${s.tagline.on && s.tagline.text.trim() ? `<span class="p-eyebrow">${esc(s.tagline.text.trim())}</span>` : ''}<h1>${esc(name)}</h1><p class="p-meta">${meta}</p>${p.owner ? `<p class="p-owner">Propriétaire : <b>${esc(p.owner)}</b></p>` : ''}</div>
       <div class="p-badge">${speciesIcon(sp, '#0E6B62')}</div>
     </div>
     <div class="p-tiles">
@@ -2183,6 +2355,15 @@ function reportHTML(exp){
     <div class="p-chart${wide ? ' wide' : ''}"><div class="p-chart-svg">${chartSVG({sp, teeth:m, layout, availW:cw, availH:exp ? (wide ? 400 : 470) : (wide ? 520 : 600), prefix:exp ? 'x' : 'r', interactive:false, labelColor:'#5D736F', nums:true, fontPx:10})}</div>
     <ul class="p-legend">${legend}</ul></div></section>`);
 
+  // Panoramique : vue d'ensemble, juste après le schéma
+  if (s.pano){
+    const x = s.pano, when = [p.name, fmtDate(p.date)].filter(Boolean).join(' · ');
+    const inner = `<img src="${x.baked || x.src}" alt="Radiographie panoramique de ${esc(name)}"><svg class="marks" viewBox="0 0 ${x.w} ${x.h}" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">${marksSVG(x)}</svg>`;
+    blocks.push(`<section class="pblock">
+      <div class="p-sec-h"><span class="p-eyebrow">Panoramique dentaire</span><h2>Toute la bouche en une image</h2><p>La radiographie panoramique montre d'un coup d'œil l'ensemble des dents, leurs racines et l'os qui les entoure.${(x.marks || []).length ? ' Les cercles jaunes signalent les zones importantes.' : ''}${exp ? '' : ' Touchez-la pour l\'agrandir.'}</p></div>
+      <figure class="p-pano"><div class="pano-frame">${PANO_CORNERS}${exp ? `<div class="pano-img">${inner}</div>` : `<button type="button" class="pano-img" data-act="viewX" data-id="pano" aria-label="Agrandir la panoramique">${inner}</button>`}<div class="pano-lbl"><span>Panoramique</span><span>${esc(when)}</span></div></div>${x.caption ? `<figcaption>${esc(x.caption)}</figcaption>` : ''}</figure></section>`);
+  }
+
   // Constats et soins, avec les radios de chaque dent
   const anyRx = affected.some(e => radiosFor(e.id).length);
   const thumb = x => {
@@ -2214,10 +2395,11 @@ function reportHTML(exp){
 
   // Actes
   const procs = procPresets(sp).filter(([k, , d]) => s.procs[k] ?? !!d).map(x => x[1]).concat(s.procCustom.filter(x => x.on).map(x => x.label));
-  if (procs.length || s.anesthesia) blocks.push(`<section class="pblock">
+  const drugs = sortDrugs(s.drugs), anes = s.anesthesia.trim();
+  if (procs.length || anes || drugs.length) blocks.push(`<section class="pblock">
     <div class="p-sec-h"><span class="p-eyebrow">L'intervention</span><h2>Ce que nous avons réalisé</h2></div>
     ${procs.length ? `<ul class="p-checks">${procs.map(x => `<li>${checkIcon('#0E6B62')}<span>${esc(x)}</span></li>`).join('')}</ul>` : ''}
-    ${s.anesthesia ? `<p class="p-note"><b>Anesthésie et réveil.</b> ${esc(s.anesthesia)}</p>` : ''}</section>`);
+    ${anes || drugs.length ? `<div class="p-note"><b>Anesthésie et analgésie.</b>${drugs.length ? `<span class="p-drugs">${drugs.map(d => `<span>${esc(d)}</span>`).join('')}</span>` : ''}${anes ? `<p class="p-anes-txt">${esc(anes)}</p>` : ''}</div>` : ''}</section>`);
 
   // Radiographies non rattachées à une dent
   if (freeX.length){
@@ -2243,14 +2425,14 @@ function reportHTML(exp){
   const care = []; for (const [g, items] of careGroups(sp)) for (const [k, label, d] of items) if (careOn(g, k, d)) care.push(label);
   s.careCustom.filter(x => x.on).forEach(x => care.push(x.label));
   if (care.length || s.meds.length || s.next.date){
-    let h = `<section class="pblock"><div class="p-sec-h"><span class="p-eyebrow">À la maison</span><h2>Prendre soin du sourire de ${esc(name)}</h2></div><div class="p-care">`;
+    let h = `<section class="pblock"><div class="p-sec-h"><span class="p-eyebrow">À la maison</span>${s.careTitle.on && s.careTitle.text.trim() ? `<h2>${esc(s.careTitle.text.trim())} ${esc(name)}</h2>` : ''}</div><div class="p-care">`;
     h += `<div><h3>Nos conseils</h3>${care.length ? `<ul>${care.map(x => `<li>${checkIcon('#0E6B62')}<span>${esc(x)}</span></li>`).join('')}</ul>` : '<p class="p-note">Aucune consigne particulière.</p>'}</div>`;
     h += `<div>${s.meds.length ? `<h3>Traitement prescrit</h3><table class="p-meds"><tbody>${s.meds.map(x => `<tr><td>${esc(x.name)}</td><td>${esc(x.how)}</td><td>${esc(x.dur)}</td></tr>`).join('')}</tbody></table>` : ''}`;
     if (s.next.date){ const d = parseISO(s.next.date);
       h += `<h3 style="margin-top:${s.meds.length ? 18 : 0}px">Prochain rendez-vous</h3><div class="p-next"><div class="p-cal"><span>${d.toLocaleDateString('fr-FR', {month:'short'}).replace('.', '')}</span><b>${d.getDate()}</b></div><p><b>${esc(cap(fmtDate(s.next.date, true)))}</b>${esc(s.next.reason || '')}</p></div>`; }
     blocks.push(h + `</div></div></section>`);
   }
-  const foot = `<div class="p-foot"><span>${c.vet ? `Établi par <b>${esc(c.vet)}</b>` : 'Compte rendu dentaire'}${c.name ? ' · ' + esc(c.name) : ''}${c.phone ? ' · ' + esc(c.phone) : ''}</span><span>Ce document résume l'intervention ; l'ordonnance remise fait foi pour les traitements.</span></div>`;
+  const foot = `<div class="p-foot"><span>${vetOf(s) ? `Établi par <b>${esc(vetOf(s))}</b>` : 'Compte rendu dentaire'}${c.name ? ' · ' + esc(c.name) : ''}${c.phone ? ' · ' + esc(c.phone) : ''}</span><span>Ce document résume l'intervention ; l'ordonnance remise fait foi pour les traitements.</span></div>`;
   blocks.push(blocks.pop().replace(/<\/section>$/, `<div style="height:18px"></div>${foot}</section>`));
   return blocks.join('');
 }
@@ -2301,6 +2483,15 @@ async function setPairImage(pid, which, file){
   p[which] = im; p.demo = false;
   if (state === r){ renderPairs(); save(); }
 }
+async function setPano(file){
+  const r = state; if (!r) return;
+  let im;
+  try { im = await loadImageFile(file, 2600); } catch (e) { toast("Image illisible : utilisez un JPG ou un PNG (les photos HEIC doivent être converties)."); return; }
+  try { im = await store.putImage(im); } catch (e) { toast(uploadMsg(e)); return; }
+  if (r.pano && r.pano.asset) pendingDrops.push(r.pano.asset);
+  r.pano = {src:im.src, asset:im.asset, w:im.w, h:im.h, caption:r.pano ? r.pano.caption : '', adj:{b:0, c:0, inv:false}, marks:[], baked:null};
+  if (state === r){ renderPano(); save(); toast('Panoramique ajoutée'); }
+}
 async function setLogo(file){
   let im;
   try { im = await loadImageFile(file, 400, '#FFFFFF'); } catch (e) { toast('Logo illisible : utilisez un PNG ou un JPG.'); return; }
@@ -2315,18 +2506,18 @@ async function setLogo(file){
 function closeModal(){
   const m = $('#modal'); if (m.hidden) return;
   const wasX = ui.lb, wasP = ui.lbP; m.hidden = true; m.innerHTML = ''; document.body.classList.remove('modal-open'); ui.lb = null; ui.lbP = null;
-  if (wasX && state){ renderXrays(); renderInspector(); }
+  if (wasX && state){ renderXrays(); renderInspector(); renderPano(); }
   if (wasP && state) renderPairs();
 }
 function viewXray(id){
-  const x = state && state.xrays.find(r => r.id === id); if (!x) return;
-  const i = state.xrays.indexOf(x), ts = xTeeth(x);
+  const pano = id === 'pano', x = state && (pano ? state.pano : state.xrays.find(r => r.id === id)); if (!x) return;
+  const i = state.xrays.indexOf(x), ts = xTeeth(x), title = pano ? 'Panoramique dentaire' : `Radiographie R${i+1}`;
   openModal(`<div class="lb" role="dialog" aria-modal="true" aria-labelledby="lbT">
-    <div class="lb-stage"><div class="lb-img" style="cursor:default"><img src="${x.baked || x.src}" alt="Radiographie R${i+1}"><svg class="marks" viewBox="0 0 ${x.w} ${x.h}" preserveAspectRatio="none">${marksSVG(x)}</svg></div></div>
-    <div class="lb-side"><div class="lb-top"><h3 id="lbT">Radiographie R${i+1}</h3><button type="button" class="btn btn-ghost btn-icon" data-act="closeModal" aria-label="Fermer">×</button></div>
+    <div class="lb-stage"><div class="lb-img" style="cursor:default"><img src="${x.baked || x.src}" alt="${title}"><svg class="marks" viewBox="0 0 ${x.w} ${x.h}" preserveAspectRatio="none">${marksSVG(x)}</svg></div></div>
+    <div class="lb-side"><div class="lb-top"><h3 id="lbT">${title}</h3><button type="button" class="btn btn-ghost btn-icon" data-act="closeModal" aria-label="Fermer">×</button></div>
       ${ts.length ? `<p style="margin:0">${ts.map(t => `<span class="tchip">${t}</span>`).join('')}</p>` : ''}
       ${x.caption ? `<p style="margin:0">${esc(x.caption)}</p>` : ''}
-      ${x.marks.length ? '<p class="hint">Les cercles jaunes signalent les zones importantes.</p>' : ''}</div></div>`);
+      ${(x.marks || []).length ? '<p class="hint">Les cercles jaunes signalent les zones importantes.</p>' : ''}</div></div>`);
 }
 
 /* =========================================================
@@ -2337,14 +2528,14 @@ const caps = {downloads:null};
 if (inArtifact) window.claude.use('downloads').then(d => { caps.downloads = d; }).catch(() => {});
 
 function bakeAll(){
-  const r = state;
-  Promise.all(r.xrays.map(bake)).then(() => {
-    if (state !== r || !r.xrays.some(x => x.baked)) return;
-    renderXrays(); renderInspector(); if (ui.view === 'report') renderReport();
+  const r = state, imgs = [...r.xrays, r.pano].filter(Boolean);
+  Promise.all(imgs.map(bake)).then(() => {
+    if (state !== r || !imgs.some(x => x.baked)) return;
+    renderXrays(); renderInspector(); renderPano(); if (ui.view === 'report') renderReport();
   });
 }
 function startReport(r, persist){
-  state = r; rev = savedRev = 0; saveErr = null; ui.sel = null; ui.stamp = null;
+  state = r; rev = savedRev = 0; saveErr = null; ui.sel = null; ui.multi = []; ui.stamp = null;
   if (r.example && r.species === 'cat') ui.sel = '307';
   renderEditor(); setView('edit');
   if (persist) save(); else setSaveState('new');
@@ -2355,7 +2546,7 @@ async function openReport(id, view){
   let data = null;
   try { data = await store.get(id); } catch (e) { toast("Le compte rendu n'a pas pu être chargé. Réessayez."); return; }
   if (!data){ toast('Ce compte rendu est introuvable : il a peut-être été supprimé.'); return; }
-  state = migrateReport(data); rev = savedRev = 0; saveErr = null; ui.sel = null; ui.stamp = null;
+  state = migrateReport(data); rev = savedRev = 0; saveErr = null; ui.sel = null; ui.multi = []; ui.stamp = null;
   renderEditor(); setView(view || 'edit'); setSaveState('saved');
   bakeAll();
 }
@@ -2364,7 +2555,7 @@ async function newVisit(pk){
   const g = groupPatients(summaries).find(x => x.key === pk);
   let prev = null;
   try { prev = g ? await store.get(g.latest.id) : null; } catch (e) {}
-  const r = blankReport(prev ? prev.species : ui.lastSpecies);
+  const r = freshReport(prev ? prev.species : ui.lastSpecies);
   if (prev){
     r.patientKey = pk;
     r.patient = Object.assign(blankReport().patient, prev.patient, {date:todayISO()});
@@ -2404,6 +2595,7 @@ async function importReport(d){
   for (const p of r.pairs) if (p.demo && (!p.before || !p.after)){ p.before = demoMouth(true); p.after = demoMouth(false); }
   const up = async im => (im && !im.asset && im.src && im.src.startsWith('data:')) ? Object.assign(im, await store.putImage({src:im.src, w:im.w, h:im.h})) : im;
   for (const x of r.xrays) await up(x);
+  r.pano = await up(r.pano);
   for (const p of r.pairs){ p.before = await up(p.before); p.after = await up(p.after); p.demo = false; }
   return r;
 }
@@ -2425,7 +2617,7 @@ async function exportFile(){
   await flush();
   const r = serialize(state);
   const inline = async im => { if (im && im.asset){ const b = await fetch('/_blob/' + im.asset).then(x => { if (!x.ok) throw new Error('fetch'); return x.blob(); }); im.src = await blobToDataURL(b); delete im.asset; } };
-  try { for (const x of r.xrays) await inline(x); for (const p of r.pairs){ await inline(p.before); await inline(p.after); } }
+  try { for (const x of r.xrays) await inline(x); await inline(r.pano); for (const p of r.pairs){ await inline(p.before); await inline(p.after); } }
   catch (e) { toast("Certaines images n'ont pas pu être incluses dans le fichier."); }
   const c = serialize(clinic); delete c.logo;
   const data = JSON.stringify({app:'croc', version:2, savedAt:new Date().toISOString(), report:r, clinic:c});
@@ -2461,11 +2653,21 @@ function setView(v){
 }
 function setSpecies(sp){
   if (sp === state.species) return;
-  state.species = sp; ui.lastSpecies = sp; saveUI(); ui.sel = null; ui.stamp = null; state.perioStage = null;
+  state.species = sp; ui.lastSpecies = sp; saveUI(); ui.sel = null; ui.multi = []; ui.stamp = null; state.perioStage = null;
   renderEditor(); save();
 }
 function selectTooth(id, focus){
-  ui.sel = id; renderChart(); renderInspector();
+  ui.sel = id; ui.multi = []; renderChart(); renderInspector();
+  if (focus){ const el = $(`#chartHost .tooth[data-id="${id}"]`); if (el) el.focus({preventScroll:true}); }
+}
+// Maj + clic : ajoute la dent à la sélection, ou l'en retire
+function toggleMulti(id, focus){
+  const m = ui.multi.length ? ui.multi.slice() : (ui.sel ? [ui.sel] : []);
+  const i = m.indexOf(id);
+  if (i >= 0) m.splice(i, 1); else m.push(id);
+  ui.multi = m.length > 1 ? m : [];
+  ui.sel = m.length ? (i >= 0 ? m[m.length - 1] : id) : null;
+  renderChart(); renderInspector();
   if (focus){ const el = $(`#chartHost .tooth[data-id="${id}"]`); if (el) el.focus({preventScroll:true}); }
 }
 function stepTooth(dir, focus){
@@ -2482,13 +2684,13 @@ function applyStamp(id){
       else toggleCond(t, st.key, g);
     }
   } else toggleTx(t, st.key);
-  ui.sel = id; refreshTeeth();
+  ui.sel = id; ui.multi = []; refreshTeeth();
 }
 const dropAsset = a => { if (a) pendingDrops.push(a); };
 
 const ACTIONS = {
   home: () => setView('home'),
-  newReport: async () => { await flush(); startReport(blankReport(ui.lastSpecies), false); },
+  newReport: async () => { await flush(); startReport(freshReport(ui.lastSpecies), false); },
   example: createExample,
   importFile: () => $('#openFile').click(),
   exportFile,
@@ -2508,7 +2710,18 @@ const ACTIONS = {
   print: () => { renderReport(); window.print(); },
   nums: () => { ui.nums = !ui.nums; saveUI(); renderChart(); },
   prev: () => stepTooth(-1), next: () => stepTooth(1),
-  resetTooth: () => { if (ui.sel){ delete teeth()[ui.sel]; refreshTeeth(); } },
+  resetTooth: () => { const ids = selIds(); if (ids.length){ ids.forEach(id => { delete teeth()[id]; }); refreshTeeth(); } },
+  clearMulti: () => { ui.multi = []; renderChart(); renderInspector(); },
+  addDrug: () => {
+    const i = $('#drugNew'), v = i.value.trim().replace(/\s+/g, ' '); if (!v) return i.focus();
+    const known = drugList().find(d => drugKey(d) === drugKey(v)), name = known || v.charAt(0).toUpperCase() + v.slice(1);
+    if (!known){ clinic.drugs = [...(clinic.drugs || []), name]; saveClinic(); }
+    if (!state.drugs.some(d => drugKey(d) === drugKey(name))) state.drugs = sortDrugs([...state.drugs, name]);
+    i.value = ''; renderDrugs(); save();
+  },
+  rmDrug: el => { const k = drugKey(el.dataset.drug); clinic.drugs = (clinic.drugs || []).filter(d => drugKey(d) !== k); saveClinic(); renderDrugs(); },
+  openPano: () => openXray('pano'),
+  rmPano: () => { if (state.pano) dropAsset(state.pano.asset); state.pano = null; renderPano(); save(); },
   stageAuto: () => { state.perioStage = null; renderStats(); save(); },
   addProc: () => { const i = $('#procNew'), v = i.value.trim(); if (!v) return i.focus(); state.procCustom.push({id:uid(), label:v, on:true}); i.value = ''; renderProcs(); save(); },
   rmProc: el => { state.procCustom = state.procCustom.filter(x => x.id !== el.dataset.id); renderProcs(); save(); },
@@ -2519,7 +2732,7 @@ const ACTIONS = {
   rmMed: el => { state.meds = state.meds.filter(x => x.id !== el.dataset.id); renderMeds(); save(); },
   openX: el => openXray(el.dataset.id),
   rmX: el => { const x = state.xrays.find(r => r.id === el.dataset.id); if (x) dropAsset(x.asset); state.xrays = state.xrays.filter(r => r.id !== el.dataset.id); renderXrays(); renderInspector(); save(); },
-  resetAdj: () => { const x = state.xrays.find(r => r.id === ui.lb); if (!x) return; x.adj = {b:0, c:0, inv:false}; x.marks = []; x.baked = null; save(); openXray(x.id); },
+  resetAdj: () => { const id = ui.lb, x = lbTarget(); if (!x || !id) return; x.adj = {b:0, c:0, inv:false}; x.marks = []; x.baked = null; save(); openXray(id); },
   addPair: () => { state.pairs.push({id:uid(), before:null, after:null, caption:''}); renderPairs(); save(); },
   rmPair: el => { const p = state.pairs.find(x => x.id === el.dataset.id); if (p){ dropAsset(p.before && p.before.asset); dropAsset(p.after && p.after.asset); } state.pairs = state.pairs.filter(x => x.id !== el.dataset.id); renderPairs(); save(); },
   clearSlot: el => { const p = state.pairs.find(x => x.id === el.dataset.id); if (p){ const im = p[el.dataset.which]; dropAsset(im && im.asset); p[el.dataset.which] = null; p.demo = false; renderPairs(); save(); } },
@@ -2541,10 +2754,14 @@ document.addEventListener('click', e => {
   if (stamp){ const [kind, key] = stamp.dataset.stamp.split(':'); ui.stamp = (ui.stamp && ui.stamp.kind === kind && ui.stamp.key === key) ? null : {kind, key}; renderPalette(); return; }
   const sg = t.closest('[data-stamp-grade]'); if (sg && ui.stamp){ ui.stampGrade[ui.stamp.key] = +sg.dataset.stampGrade; renderPalette(); return; }
   const tooth = t.closest('#chartHost .tooth');
-  if (tooth){ if (ui.stamp) applyStamp(tooth.dataset.id); else selectTooth(tooth.dataset.id); return; }
-  const cnd = t.closest('#inspector [data-cond]'); if (cnd && ui.sel){ toggleCond(mutT(ui.sel), cnd.dataset.cond); refreshTeeth(); return; }
-  const gr = t.closest('#inspector [data-grade]'); if (gr && ui.sel){ const [k, g] = gr.dataset.grade.split(':'); const tt = mutT(ui.sel); if (tt.conds[k] != null){ tt.conds[k] = +g; refreshTeeth(); } return; }
-  const tx = t.closest('#inspector [data-tx]'); if (tx && ui.sel){ toggleTx(mutT(ui.sel), tx.dataset.tx); refreshTeeth(); return; }
+  if (tooth){ if (ui.stamp) applyStamp(tooth.dataset.id); else if (e.shiftKey) toggleMulti(tooth.dataset.id); else selectTooth(tooth.dataset.id); return; }
+  const ids = selIds();
+  const cnd = t.closest('#inspector [data-cond]'); if (cnd && ids.length){ multiCond(ids, cnd.dataset.cond); refreshTeeth(); return; }
+  const gr = t.closest('#inspector [data-grade]');
+  if (gr && ids.length){ const [k, g] = gr.dataset.grade.split(':'); ids.forEach(id => { if (getT(id).conds[k] != null) mutT(id).conds[k] = +g; }); refreshTeeth(); return; }
+  const tx = t.closest('#inspector [data-tx]'); if (tx && ids.length){ multiTx(ids, tx.dataset.tx); refreshTeeth(); return; }
+  const dg = t.closest('[data-drug]');
+  if (dg){ const k = drugKey(dg.dataset.drug), on = state.drugs.some(d => drugKey(d) === k); state.drugs = on ? state.drugs.filter(d => drugKey(d) !== k) : sortDrugs([...state.drugs, dg.dataset.drug]); renderDrugs(); save(); return; }
   const xl = t.closest('#inspector [data-xlink]');
   if (xl && ui.sel){
     const x = state.xrays.find(r => r.id === xl.dataset.xlink);
@@ -2555,15 +2772,16 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('toggle', e => { const d = e.target; if (d.matches && d.matches('details.pt-visits')) ui.openPk[d.dataset.pk] = d.open; }, true);
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape'){ if (!$('#modal').hidden){ if (!exporting) closeModal(); } else if (ui.stamp){ ui.stamp = null; renderPalette(); } return; }
+  if (e.key === 'Escape'){ if (!$('#modal').hidden){ if (!exporting) closeModal(); } else if (ui.stamp){ ui.stamp = null; renderPalette(); } else if (ui.multi.length && state){ ACTIONS.clearMulti(); } return; }
   const tooth = e.target.closest && e.target.closest('#chartHost .tooth');
   if (tooth){
-    if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); if (ui.stamp) applyStamp(tooth.dataset.id); else selectTooth(tooth.dataset.id, true); }
+    if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); if (ui.stamp) applyStamp(tooth.dataset.id); else if (e.shiftKey) toggleMulti(tooth.dataset.id, true); else selectTooth(tooth.dataset.id, true); }
     else if (e.key === 'ArrowRight' || e.key === 'ArrowDown'){ e.preventDefault(); ui.sel = tooth.dataset.id; stepTooth(1, true); }
     else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp'){ e.preventDefault(); ui.sel = tooth.dataset.id; stepTooth(-1, true); }
   }
   if (e.key === 'Enter' && e.target.id === 'procNew'){ e.preventDefault(); ACTIONS.addProc(); }
   if (e.key === 'Enter' && e.target.id === 'careNew'){ e.preventDefault(); ACTIONS.addCare(); }
+  if (e.key === 'Enter' && e.target.id === 'drugNew'){ e.preventDefault(); ACTIONS.addDrug(); }
 });
 document.addEventListener('input', e => {
   const t = e.target;
@@ -2572,10 +2790,14 @@ document.addEventListener('input', e => {
     const [o, p] = bindRoot(t.dataset.bind.split('.'));
     let x = o; for (let i = 0; i < p.length - 1; i++) x = x[p[i]];
     x[p[p.length-1]] = t.value;
+    if (t.id === 'f-vet'){ ui.lastVet = t.value; saveUI(); }
+    if (t.id === 'f-tag'){ ui.tagline = {...state.tagline}; saveUI(); }
+    if (t.id === 'f-care'){ ui.careTitle = {...state.careTitle}; saveUI(); }
     if (o === clinic) saveClinic(); else save();
     return;
   }
   if (!state) return;
+  if (t.id === 'panoCap' && state.pano){ state.pano.caption = t.value; save(); return; }
   if (t.id === 'toothNote' && ui.sel){ mutT(ui.sel).note = t.value; save(); return; }
   if (t.dataset.xcap){ const x = state.xrays.find(r => r.id === t.dataset.xcap); if (x){ x.caption = t.value; save(); } return; }
   if (t.dataset.xteeth){ const x = state.xrays.find(r => r.id === t.dataset.xteeth); if (x){ x.teeth = t.value; save(); renderInspector(); } return; }
@@ -2592,18 +2814,21 @@ document.addEventListener('change', e => {
   if (t.dataset.care){ state.care[t.dataset.care] = t.checked; renderCare(); save(); return; }
   if (t.dataset.careCustom){ const p = state.careCustom.find(x => x.id === t.dataset.careCustom); if (p){ p.on = t.checked; save(); } return; }
   if (t.id === 'toothNote'){ renderChart(); return; }
+  if (t.id === 'f-tagOn'){ state.tagline.on = t.checked; ui.tagline = {...state.tagline}; saveUI(); renderFields(); save(); return; }
+  if (t.id === 'f-careOn'){ state.careTitle.on = t.checked; ui.careTitle = {...state.careTitle}; saveUI(); renderFields(); save(); return; }
+  if (t.id === 'panoFile'){ const f = t.files[0]; t.value = ''; if (f) setPano(f); return; }
   if (t.id === 'xFile'){ addXrayFiles(t.files); t.value = ''; return; }
   if (t.id === 'toothXFile'){ if (ui.sel) addXrayFiles(t.files, ui.sel); t.value = ''; return; }
   if (t.dataset.pairFile){ if (t.files[0]) setPairImage(t.dataset.pairFile, t.dataset.which, t.files[0]); t.value = ''; return; }
 });
-const dropTarget = el => el && el.closest && (el.closest('#xDrop') || el.closest('.slot'));
+const dropTarget = el => el && el.closest && (el.closest('#xDrop') || el.closest('#panoDrop') || el.closest('.slot'));
 document.addEventListener('dragover', e => { const d = dropTarget(e.target); if (d){ e.preventDefault(); d.classList.add('over'); } });
 document.addEventListener('dragleave', e => { const d = dropTarget(e.target); if (d && !d.contains(e.relatedTarget)) d.classList.remove('over'); });
 document.addEventListener('drop', e => {
   const d = dropTarget(e.target); if (!d || !state) return;
   e.preventDefault(); d.classList.remove('over');
   const files = e.dataTransfer && e.dataTransfer.files; if (!files || !files.length) return;
-  if (d.id === 'xDrop') addXrayFiles(files); else setPairImage(d.dataset.pair, d.dataset.which, files[0]);
+  if (d.id === 'xDrop') addXrayFiles(files); else if (d.id === 'panoDrop') setPano(files[0]); else setPairImage(d.dataset.pair, d.dataset.which, files[0]);
 });
 document.addEventListener('paste', e => {
   if (ui.view !== 'edit' || !state || !$('#modal').hidden) return;
